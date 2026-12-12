@@ -2550,3 +2550,11 @@ kbd {
   margin: 1.6rem auto;
   border-radius: 4px;
 }
+@media (min-width: 1500px) {
+  .header-nav-inner {
+    width: 1440px;
+  }
+  .main-inner {
+    width: 1440px;
+  }
+}
