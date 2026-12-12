@@ -2408,12 +2408,12 @@ kbd {
   font-size: 0.9em;
   color: #999;
 }
-@media (min-width: 1138px) {
+@media (min-width: 1250px) {
   .header-nav-inner {
-    width: 1138px;
+    width: 1250px;
   }
   .main-inner {
-    width: 1138px;
+    width: 1250px;
   }
 }
 @media (min-width: 991.98px) {
@@ -2544,4 +2544,9 @@ kbd {
     padding: 0.5rem 1rem;
     width: 100%;
   }
+}
+.post-body img.phone-shot {
+  max-width: 520px;
+  margin: 1.6rem auto;
+  border-radius: 4px;
 }
