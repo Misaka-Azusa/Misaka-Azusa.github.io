@@ -213,7 +213,14 @@ function loadWidget(config) {
 		if (useCDN) {
 			if (!modelList) await loadModelList();
 			const target = randomSelection(modelList.models[modelId]);
-			loadlive2d("live2d", `${cdnPath}model/${target}/index.json`);
+			// 自托管模式：优先恢复该模型上次选中的服装，没有记录则回退 index.json
+			const costumes = (modelList.costumes && modelList.costumes[target]) || [];
+			const savedCostume = localStorage.getItem("costume:" + target);
+			if (savedCostume && costumes.indexOf(savedCostume) !== -1) {
+				loadlive2d("live2d", `${cdnPath}model/${target}/index-${savedCostume}.json`);
+			} else {
+				loadlive2d("live2d", `${cdnPath}model/${target}/index.json`);
+			}
 		} else {
 			loadlive2d("live2d", `${apiPath}get/?id=${modelId}-${modelTexturesId}`);
 			console.log(`Live2D 模型 ${modelId}-${modelTexturesId} 加载完成`);
@@ -226,7 +233,16 @@ function loadWidget(config) {
 		if (useCDN) {
 			if (!modelList) await loadModelList();
 			const target = randomSelection(modelList.models[modelId]);
-			loadlive2d("live2d", `${cdnPath}model/${target}/index.json`);
+			const costumes = (modelList.costumes && modelList.costumes[target]) || [];
+			if (costumes.length <= 1) {
+				showMessage("我还没有其他衣服呢！", 4000, 10);
+				return;
+			}
+			// 当前服装：已保存的记录，首次换装时视作默认服装
+			const currentCostume = localStorage.getItem("costume:" + target) || "default-costume";
+			const costume = randomSelection(costumes.filter(item => item !== currentCostume));
+			localStorage.setItem("costume:" + target, costume);
+			loadlive2d("live2d", `${cdnPath}model/${target}/index-${costume}.json`);
 			showMessage("我的新衣服好看嘛？", 4000, 10);
 		} else {
 			// 可选 "rand"(随机), "switch"(顺序)

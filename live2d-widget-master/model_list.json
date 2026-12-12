@@ -1,1 +1,1 @@
-{"models":["Potion-Maker/Pio","Potion-Maker/Tia"],"messages":["你好呀，我是 Pio～","你好呀，我是 Tia～"]}
+{"models":["Potion-Maker/Pio","Potion-Maker/Tia"],"messages":["你好呀，我是 Pio～","你好呀，我是 Tia～"],"costumes":{"Potion-Maker/Pio":["default-costume","animal-costume","cake-costume-choco","dress-costume","furisode-costume","halloween-costume","school-costume","witch-costume"],"Potion-Maker/Tia":["default-costume","blackcat-costume","bunny-girl-costume","maid-costume-black","nurse-costume","santa-costume","sakura-costume","warrior-costume"]}}
